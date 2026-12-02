@@ -55,8 +55,7 @@
     ],
     "saves": [
         "{install}/saves",
-        "{data}/saves",
-        "{install}/usr/bin/saves"
+        "{data}/saves"
     ],
     "folders": {
         "saves": [
