@@ -2,23 +2,35 @@
     "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
     "format": 1,
     "repo": "skuza-oss/downhill-revived",
-    "game": {
-        "kind": "iso",
-        "label": "Your disc image (.iso) of the USA PlayStation 2 release, serial SCUS-97177.",
-        "check": {
-            "iso9660": "SCUS_971.77"
-        },
-        "dumps": [
-            {
-                "name": "USA (SCUS-97177)",
-                "size": 2530869248,
-                "crc32": "ceb74f42"
-            }
-        ]
-    },
+    "inputs": [
+        {
+            "id": "game",
+            "label": "Your disc image (.iso) of the USA PlayStation 2 release, serial SCUS-97177.",
+            "formats": [
+                {
+                    "type": "file",
+                    "extensions": [
+                        "iso"
+                    ]
+                }
+            ],
+            "check": {
+                "iso9660": "SCUS_971.77"
+            },
+            "dumps": [
+                {
+                    "name": "USA (SCUS-97177)",
+                    "size": 2530869248,
+                    "crc32": "ceb74f42"
+                }
+            ]
+        }
+    ],
     "start": {
         "program": [
             "DownhillRevived.exe",
+            "Downhill Revived.app",
+            "DownhillRevived-linux-experimental.AppImage",
             "DownhillRevived"
         ],
         "args": [
@@ -31,27 +43,11 @@
             "format": "ini",
             "file": [
                 {
-                    "path": "{data}/dhd.ini",
-                    "if": "{data}/.copied-from-old-folder"
-                },
-                {
-                    "path": "{install}/usr/bin/dhd.ini",
-                    "if": "{install}/usr/bin/dhd.ini"
-                },
-                {
                     "path": "{install}/dhd.ini",
-                    "if": "{install}/dhd.ini"
+                    "if": "{install}/dhd.exe"
                 },
                 {
-                    "path": "{data}/dhd.ini",
-                    "if": "{install}/AppRun"
-                },
-                {
-                    "path": "{data}/dhd.ini",
-                    "if": "{install}/dhd"
-                },
-                {
-                    "path": "{install}/dhd.ini"
+                    "path": "{data}/dhd.ini"
                 }
             ],
             "game_path": "iso"
@@ -59,51 +55,25 @@
     ],
     "saves": [
         "{install}/saves",
-        "{data}/saves",
-        "{install}/usr/bin/saves",
-        "{local}/downhill-revived/saves"
+        "{data}/saves"
     ],
     "folders": {
         "saves": [
             {
-                "path": "{data}/saves",
-                "if": "{data}/.copied-from-old-folder"
-            },
-            {
-                "path": "{install}/usr/bin/saves",
-                "if": "{install}/usr/bin/saves"
-            },
-            {
                 "path": "{install}/saves",
-                "if": "{install}/saves"
+                "if": "{install}/dhd.exe"
             },
             {
-                "path": "{local}/downhill-revived/saves",
-                "if": "{local}/downhill-revived/saves"
-            },
-            {
-                "path": "{data}/saves",
-                "if": "{install}/AppRun"
-            },
-            {
-                "path": "{data}/saves",
-                "if": "{install}/dhd"
-            },
-            {
-                "path": "{install}/saves"
+                "path": "{data}/saves"
             }
         ],
         "logs": [
             {
-                "path": "{data}",
-                "if": "{data}/.copied-from-old-folder"
+                "path": "{install}",
+                "if": "{install}/dhd.exe"
             },
             {
-                "path": "{install}/usr/bin",
-                "if": "{install}/usr/bin/dhd.log"
-            },
-            {
-                "path": "{install}"
+                "path": "{data}"
             }
         ]
     },
@@ -293,10 +263,5 @@
             "help": "Your memory card saves.",
             "open": "saves"
         }
-    ],
-    "requires": [
-        "start",
-        "settings.ini",
-        "settings.choices"
     ]
 }
