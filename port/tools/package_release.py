@@ -101,7 +101,7 @@ macOS (-mac-experimental.zip): Downhill Revived.app, with Contents/Info.plist (b
 tauri.conf.json, the version, LSMinimumSystemVersion 11.0, NSHighResolutionCapable),
 Contents/MacOS/DownhillRevived (the launcher, the bundle's executable) and Contents/MacOS/dhd (the
 game, a helper started by it), Contents/Resources/icon.icns (the launcher's icon) and the three text
-files. On a Mac the bundle is signed ad hoc (codesign --force --deep -s -; no Apple developer
+files, with recomplauncher.json beside the app (outside the signed bundle). On a Mac the bundle is signed ad hoc (codesign --force --deep -s -; no Apple developer
 account: players allow it once under Privacy & Security). Elsewhere it isn't, and latest.json is
 left alone: such a zip only shows the layout. Linux (-linux-experimental.zip): the Windows layout's folder with
 DownhillRevived, dhd and the text files. A zip on both, so the launcher has one extractor; the
@@ -698,6 +698,8 @@ def layout(platform, version, launcher, game, notices):
                  contents + 'MacOS/' + platform.game: game,
                  contents + 'Resources/icon.icns': (LAUNCHER_CRATE / 'icons' / 'icon.icns').read_bytes()}
         files.update({contents + 'Resources/' + n: t for n, t in texts.items()})
+        # beside the app, at the zip's top, as RecompLauncher reads it (the app comes first: sign_app)
+        files['recomplauncher.json'] = (ROOT / 'recomplauncher.json').read_bytes()
         return files, contents + 'MacOS/' + platform.game, contents + 'MacOS/' + platform.launcher
     folder = 'DownhillRevived-%s/' % version
     files = {folder + platform.launcher: launcher, folder + platform.game: game}
@@ -1142,8 +1144,10 @@ def main():
     # The same files unzipped, to try before publishing: Windows' in build/release/<name>/ as always.
     stage = out.parent if platform.key == 'win' else out.with_suffix('')
     for top in sorted({p.split('/')[0] for p in files}):
-        if (stage / top).exists():
+        if (stage / top).is_dir():
             shutil.rmtree(stage / top)
+        elif (stage / top).exists():  # the mac zip's recomplauncher.json
+            (stage / top).unlink()
     for path, content in files.items():
         (stage / path).parent.mkdir(parents=True, exist_ok=True)
         (stage / path).write_bytes(content)
