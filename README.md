@@ -12,6 +12,8 @@ game program byte for byte, built for the PC with the PS2 hardware replaced by n
 **[Players' guide](docs/PLAYING.md)** (controls, online, texture packs, settings) ·
 **[Support on Ko-fi](https://ko-fi.com/skuza)**
 
+<a href="https://recomplauncher.com/game/downhill-revived"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 ## Features
 
 - A launcher with the settings, updates, release notes and the public online races.
